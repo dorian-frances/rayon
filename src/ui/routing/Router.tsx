@@ -2,10 +2,10 @@ import { useEffect } from 'react';
 import { AnimatePresence } from 'motion/react';
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { AppShell, BottomNav, Sidebar, type SidebarNavItem } from '@ds/layout';
-import { BookIcon, CartIcon, ListIcon } from '@ds/icons';
+import { BagIcon, BookIcon, CartIcon, ListIcon } from '@ds/icons';
 import { RouteTransition } from '@ds/motion';
 import { LibraryScreen, RecipeDetailScreen, RecipeEditorScreen } from '@/ui/features/recipes';
-import { ShoppingScreen } from '@/ui/features/shopping';
+import { ProductsScreen, ShoppingScreen } from '@/ui/features/shopping';
 import { AislesManagerScreen } from '@/ui/features/aisles';
 import { UserMenu } from '@/ui/features/auth';
 import { useCart } from '@/ui/hooks/useCart';
@@ -23,6 +23,7 @@ export function Router() {
 
   const isLibraryArea = path === '/' || path.startsWith('/recipes');
   const isShopping = path === '/shopping';
+  const isProducts = path === '/products';
   const isAisles = path === '/aisles';
 
   const sidebarItems: SidebarNavItem[] = [
@@ -32,6 +33,14 @@ export function Router() {
       icon: <BookIcon size={17} />,
       active: isLibraryArea,
       onClick: () => navigate('/'),
+    },
+    {
+      id: 'products',
+      label: 'Produits',
+      icon: <BagIcon size={17} />,
+      active: isProducts,
+      onClick: () => navigate('/products'),
+      badge: cart.cartExtras.length || undefined,
     },
     {
       id: 'shopping',
@@ -59,6 +68,14 @@ export function Router() {
       onClick: () => navigate('/'),
     },
     {
+      id: 'products',
+      label: 'Produits',
+      icon: <BagIcon size={20} />,
+      active: isProducts,
+      onClick: () => navigate('/products'),
+      badge: cart.cartExtras.length || undefined,
+    },
+    {
       id: 'shopping',
       label: 'Courses',
       icon: <CartIcon size={20} />,
@@ -81,6 +98,7 @@ export function Router() {
             <Route path="/recipes/:id/edit" element={<RecipeEditorScreen />} />
             <Route path="/recipes/:id" element={<RecipeDetailScreen />} />
             <Route path="/shopping" element={<ShoppingScreen />} />
+            <Route path="/products" element={<ProductsScreen />} />
             <Route path="/aisles" element={<AislesManagerScreen />} />
             <Route path="*" element={<LibraryScreen />} />
           </Routes>

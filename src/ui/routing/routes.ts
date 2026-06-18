@@ -4,5 +4,6 @@ export const routes = {
   recipeNew: '/recipes/new',
   recipeEdit: (id: string = ':id') => `/recipes/${id}/edit`,
   shopping: '/shopping',
+  products: '/products',
   aisles: '/aisles',
 } as const;
